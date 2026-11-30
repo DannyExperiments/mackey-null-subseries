@@ -1,0 +1,15 @@
+name: Exact diagnostics
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  diagnostics:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - shell: bash
+        run: |
+          python3 -IB audit/check.py > /tmp/actual.txt
+          diff -u audit/finite.txt /tmp/actual.txt

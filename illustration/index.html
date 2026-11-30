@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mackey-null subseries | Proof guide</title>
+<style>
+:root{font:16px/1.55 system-ui,sans-serif;color:#161d32;background:#f2f5fa}
+body{max-width:52rem;margin:0 auto;padding:2rem 1.2rem 4rem}
+h1{font-size:clamp(2rem,6vw,3.7rem);letter-spacing:-.05em;line-height:1.05;margin:.3em 0}
+h2{line-height:1.15;margin:0 0 .65em}
+p{max-width:65ch}
+section{background:white;border:1px solid #dbe1ec;border-radius:1rem;padding:clamp(1rem,4vw,2rem);margin-top:1.5rem}
+label{display:block;font-weight:650}
+input{accent-color:#374eae;width:min(20rem,100%)}
+.diagram{display:flex;min-height:3rem;overflow:hidden;background:#e8edf5;border-radius:.4rem;margin:.8rem 0}
+.diagram span{display:grid;place-items:center;min-width:0;border-right:2px solid white}
+.diagram .active{background:#374eae;color:white;font-weight:bold}
+.diagram .cur{background:#83520e;color:white;font-weight:bold}
+.output{font-size:1.05rem;color:#192c73;font-weight:650}
+a{color:#283e91}
+</style></head><body><main>
+<header><p>Private proof guide</p><h1>Mackey-null subseries</h1></header>
+<section aria-labelledby="rare-title">
+<h2 id="rare-title">A coordinate for each proposed subseries</h2>
+<p>For a fixed infinite index set S, watch its designated coordinate. Its jth selected term is an independent Bernoulli event of probability 1/(j+1). Multiplying the term by any scalar cannot increase the probability that it is nonzero.</p>
+<label for="last">Final trial K, starting at J = 3</label><input id="last" type="range" min="3" max="50" value="12">
+<div id="trials" class="diagram" aria-hidden="true"></div>
+<div id="probability" class="output" aria-live="polite"></div>
+<p>As K increases, the probability of a run of failures from J to K tends to zero. This holds for every fixed J, so there are almost surely infinitely many successes in the coordinate S, and the selected partial sums diverge there.</p>
+</section>
+<section aria-labelledby="blocks-title">
+<h2 id="blocks-title">A selected block forces positive upper density</h2>
+<p>In the countable ideal-space example, the nth block consists of the integers from 2ⁿ through 2ⁿ⁺¹−1. Select a block to see its share of the initial interval ending at its right boundary.</p>
+<label for="block">Block index n</label><input id="block" type="range" min="1" max="16" value="4">
+<div class="diagram" aria-label="The selected block occupies exactly the right half of the initial interval">
+<span style="width:50%">Earlier integers</span><span class="active" style="width:50%">Selected block</span>
+</div>
+<div id="density" class="output" aria-live="polite"></div>
+<p>An infinite union of selected blocks has upper density at least 1/2 along these right boundaries. The complement of a basic neighborhood of ∞ has density zero, so it cannot contain a tail of the selected blocks.</p>
+</section>
+<p><a href="../paper/main.pdf">Read the two proofs</a></p>
+</main><script>
+const last = document.getElementById('last');
+const block = document.getElementById('block');
+
+function renderTrials() {
+  const k = Number(last.value);
+  const diagram = document.getElementById('trials');
+  diagram.replaceChildren();
+  for (let trial = 3; trial <= k; trial++) {
+    const cell = document.createElement('span');
+    cell.style.flex = '1 1 0';
+    cell.className = trial === k ? 'cur' : 'active';
+    if (k < 18 || trial === 3 || trial === k) cell.textContent = trial;
+    diagram.append(cell);
+  }
+  document.getElementById('probability').textContent =
+    'K = ' + k + ' • All failures: 3/' + (k + 1) + ' ≈ ' + (300 / (k + 1)).toFixed(2) + '%';
+}
+
+function renderBlock() {
+  const n = Number(block.value);
+  document.getElementById('density').textContent = 'Block ' + n +
+    ' • ' + (2 ** n).toLocaleString() + ' selected among ' +
+    (2 ** (n + 1)).toLocaleString() + ' integers starting at 0';
+}
+
+last.addEventListener('input', renderTrials);
+block.addEventListener('input', renderBlock);
+renderTrials();
+renderBlock();
+</script></body></html>

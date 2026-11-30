@@ -1,0 +1,7 @@
+name = "mackeyNullSubseries"
+version = "0.1.0"
+defaultTargets = ["Diagonal"]
+
+[[lean_lib]]
+name = "Diagonal"
+srcDir = "formal"

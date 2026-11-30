@@ -1,0 +1,79 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\DeclareMathSizes{10}{10}{8}{8}
+\DeclareMathSizes{9}{9}{8}{8}
+\DeclareMathSizes{8}{8}{8}{7}
+\newtheorem{theorem}{Theorem}
+\newtheorem{example}{Example}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\title[Mackey-null subseries]{Mackey-null subseries in complete topological vector spaces and in $C_k(X)$}
+\date{}
+\begin{document}
+\begin{abstract}
+We give a separable complete Hausdorff real topological vector space with a sequence that converges to zero after every scalar rescaling and has no convergent infinite subseries. For real $C_k(X)$ we characterize the existence of convergent subseries of Mackey-null sequences using locally finite selections from compact-finite cozero enlargements of zero sets. These results answer Problems 2.3 and 6.6 of Gabriyelyan, Osipov and Reznichenko.
+\end{abstract}
+\maketitle
+
+\section{The two problems}
+In a real topological vector space $E$, a sequence $(x_n)$ is Mackey-null if $a_n x_n\to0$ for some positive increasing unbounded scalar sequence $(a_n)$. The property (MK) requires that every subsequence of every Mackey-null sequence have a further subsequence whose series converges in $E$. Equivalently, every Mackey-null sequence has a convergent infinite subseries, because Mackey-nullity is inherited by subsequences. Gabriyelyan, Osipov and Reznichenko \cite[Problems 2.3 and 6.6]{gor} ask whether completeness implies (MK), and how to characterize (MK) for the compact-open space of real-valued continuous functions on a Tychonoff space.
+
+\section{A complete counterexample}
+\begin{theorem}
+There is a separable complete Hausdorff real topological vector space $E$ with a sequence $(x_n)$ for which $c_nx_n\to0$ for every scalar sequence $(c_n)$ but no infinite subseries of $\sum_n x_n$ converges. In particular $E$ fails (MK).
+\end{theorem}
+
+\begin{proof}
+Let $\Omega=[0,1]^\N$ with product probability measure and let $U_j$ be its coordinate variables, for $j\ge 1$. Put $B_j=\mathbf{1}_{\{U_j\le 1/(j+1)\}}$, so the $B_j$ are independent and $\Pr(B_j=1)=1/(j+1)$. Let $L=L^0(\Omega,\R)$ be the space of finite real random variables modulo almost-sure equality, with convergence in probability. The metric $d(u,v)=\mathbb E\min(1,|u-v|)$ is translation invariant and induces this topology: for $0<\varepsilon<1$, the probability that $|u-v|>\varepsilon$ is at most $d(u,v)/\varepsilon$, and $d(u,v)\le \varepsilon+\Pr(|u-v|>\varepsilon)$. Addition and joint scalar multiplication are continuous, by the triangle inequality in probability and the fact that a finite random variable has vanishing probability of exceeding any growing threshold. For metric completeness, extract from a Cauchy sequence a subsequence with successive metric distances at most $2^{-2j}$. Then the chance of a successive difference exceeding $2^{-j}$ is at most $2^{-j}$. By Borel--Cantelli the subsequence is almost surely Cauchy, hence tends in probability to a finite limit, and the whole sequence has the same metric limit. Metric completeness implies completeness for Cauchy nets in this translation-invariant uniformity.
+
+Form the product $P=\prod_{S\in[\N]^\infty}L$, indexed by all infinite subsets of $\N$. It is complete since coordinate limits of a Cauchy net give its product limit. For $S=\{s_1<s_2<\cdots\}$, define $(x_{s_j})_S=B_j$ and $(x_n)_S=0$ when $n\notin S$. At fixed $S$ and fixed $\varepsilon>0$,
+\[
+ \Pr(|c_{s_j}(x_{s_j})_S|>\varepsilon)\le\Pr(B_j=1)=1/(j+1).
+\]
+All terms off $S$ vanish in this coordinate. Therefore $c_nx_n\to0$ for every choice of scalars.
+
+For the subseries indexed by $S$, its $S$ coordinate after $k$ terms is $\sum_{j=1}^kB_j$. For integers $1\le J\le K$ we have
+\[
+ \Pr(B_J=\cdots=B_K=0)=\prod_{j=J}^K\frac{j}{j+1}=\frac{J}{K+1}.
+\]
+For each $J$, sending $K$ to infinity gives probability zero of all future trials failing. Their union over $J$ has probability zero, so the partial sums tend almost surely to $+\infty$. They cannot converge in probability to a finite variable, since the probability of exceeding any fixed threshold tends to one. This holds at the designated coordinate of every infinite subseries.
+
+Finally take $E=\overline{\operatorname{span}_{\R}\{x_n:n\ge1\}}$ in $P$. It is Hausdorff and complete, and the rational linear span is countable and dense by continuity of linear combinations. The witness properties pass to this subspace.
+\end{proof}
+
+In Example 2.4 of \cite{gor}, the index set is $\ell_2$ and a chosen scalar coordinate makes each prospective infinite subseries diverge. The product there is locally convex and has (MK). The construction above uses the same diagonal principle, with rare-event coordinates enabling Mackey-nullity under arbitrary scalar multipliers. The locally convex positive result in \cite[Proposition 2.2]{gor} remains applicable in its stated class.
+
+\section{An intrinsic criterion for \texorpdfstring{$C_k(X)$}{Ck(X)}}
+Recall that a zero set is the zero locus of a real continuous function and a cozero set is its complement. A sequence of sets is compact-finite when each compact subset meets only finitely many indexed terms. Local finiteness means every point has a neighborhood meeting only finitely many indexed terms.
+
+\begin{theorem}
+Let $X$ be Tychonoff. Then $C_k(X)$ has (MK) if and only if, for every sequence of zero sets $(F_n)$ with cozero enlargements $F_n\subset U_n$ such that $(U_n)$ is compact-finite, some infinite subsequence of $(F_n)$ is locally finite.
+\end{theorem}
+
+\begin{proof}
+Suppose first that $C_k(X)$ has (MK). Write $F_n=\{g_n=0\}$ and $U_n=\{h_n>0\}$ for nonnegative continuous $g_n,h_n$, and set $u_n=h_n/(g_n+h_n)$. The denominator is everywhere positive, $u_n=1$ on $F_n$, and $u_n=0$ off $U_n$. For every compact $K$ the tail of $(u_n|_K)$ vanishes, so $nu_n\to0$ in the compact-open topology. Choose an infinite $J$ for which $\sum_{n\in J}u_n$ converges in that topology to $u\in C_k(X)$. For each $x$ there is a finite initial segment of $J$ containing every index for which $u_n(x)\ne0$. Subtracting this initial sum from $u$ gives a continuous nonnegative tail equal to zero at $x$, by pointwise convergence. On a neighborhood of $x$ the tail is less than one. Each remaining $F_n$ lies where the tail is at least one, because all terms are nonnegative and $u_n=1$ on $F_n$. Thus $(F_n)_{n\in J}$ is locally finite.
+
+Conversely, start with any subsequence of a Mackey-null sequence, and thin and relabel so that $a_n^{-1}\le2^{-n}$ and $a_nf_n\to0$ in $C_k(X)$. The sets $F_n=\{|a_nf_n|\ge1\}$ are zero sets and $U_n=\{|a_nf_n|>1/2\}$ are cozero enlargements. Every compact $K$ misses $U_n$ for all sufficiently large $n$, by compact-uniform convergence. Select an infinite $J$ for which the $F_n$ are locally finite on $J$. Each point has a neighborhood on which all but finitely many selected terms satisfy $|f_n|\le2^{-n}$. The series therefore has a continuous pointwise sum, by locally uniform convergence. It converges uniformly on each compact set because that set also meets only finitely many selected $F_n$. This proves (MK).
+\end{proof}
+
+Gabriyelyan \cite[Theorem 2.1]{local} used the same class of zero-set sequences to characterize local completeness of $C_k(X)$ via local finiteness of each whole sequence. Here the infinite-subsequence conclusion corresponds to (MK), and the proof uses positivity of the convergent tails to establish necessity.
+
+\newpage
+\begin{example}
+Let $X=\N\cup\{\infty\}$ where the natural numbers are isolated and basic neighborhoods of $\infty$ have the form $X\setminus A$, for $A\subset\N$ of asymptotic density zero. These neighborhoods are clopen, and $X$ is Hausdorff and zero-dimensional. Every compact set is finite: for an infinite subset choose an infinite density-zero subset $B$ of its natural numbers by taking a sufficiently sparse subsequence. Then $X\setminus B$ together with the singletons in $B$ covers the subset with no finite subcover. For $n\ge 1$, put $F_n=U_n=[2^n,2^{n+1})\cap\N$. These clopen blocks form a compact-finite sequence. An infinite union of these blocks has upper density at least $1/2$ by considering endpoints of selected blocks. Thus every neighborhood of $\infty$ meets infinitely many blocks from every infinite selection, since otherwise its density-zero complement contains the union of all remaining selected blocks. The criterion fails.
+\end{example}
+
+\section{Research disclosure}
+DannyExperiments directed the work. AI systems assisted with proof development, source comparison, internal review, manuscript preparation and finite diagnostics. The companion Lean file checks the abstract coordinate projection argument from Theorem~1. The probability and completeness arguments and the characterization in Theorem~2 are analytic proofs. This is an internal candidate manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{gor}
+S. Gabriyelyan, A. V. Osipov and E. Reznichenko, \emph{Baire-Type Properties of Topological Vector Spaces}, Results Math. 81 (2026), 170, \href{https://doi.org/10.1007/s00025-026-02731-3}{doi:10.1007/s00025-026-02731-3}.
+\bibitem{local}
+S. Gabriyelyan, \emph{Local completeness of Ck(X)}, RACSAM 117 (2023), 152, \href{https://doi.org/10.1007/s13398-023-01487-7}{doi:10.1007/s13398-023-01487-7}.
+\end{thebibliography}
+\end{document}

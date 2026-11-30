@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Private review candidate. Contact DannyExperiments before distribution."
+title: "Mackey-null subseries in complete topological vector spaces and in C_k(X)"
+authors:
+  - name: "DannyExperiments"
+type: software
+version: 0.1.0
+keywords:
+  - Mackey-null sequence
+  - property (MK)
+  - subseries convergence
+  - convergence in probability
+  - compact-open topology
+  - compact-finite families

@@ -1,0 +1,1 @@
+'MackeyNullSubseries.no_infinite_subseries' depends on axioms: [propext, Quot.sound]
