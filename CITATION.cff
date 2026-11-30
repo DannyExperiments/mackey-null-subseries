@@ -1,14 +1,24 @@
+---
 cff-version: 1.2.0
-message: "Private review candidate. Contact DannyExperiments before distribution."
-title: "Mackey-null subseries in complete topological vector spaces and in C_k(X)"
+message: Cite this version of the manuscript and proof archive.
+title: Mackey-null subseries in complete topological vector spaces and in C_k(X)
 authors:
-  - name: "DannyExperiments"
+- name: DannyExperiments
 type: software
-version: 0.1.0
+version: 1.0.0
 keywords:
-  - Mackey-null sequence
-  - property (MK)
-  - subseries convergence
-  - convergence in probability
-  - compact-open topology
-  - compact-finite families
+- Mackey-null sequence
+- property (MK)
+- subseries convergence
+- convergence in probability
+- compact-open topology
+- compact-finite families
+doi: 10.5281/zenodo.24666154
+repository-code: https://github.com/DannyExperiments/mackey-null-subseries
+preferred-citation:
+  type: article
+  title: Mackey-null subseries in complete topological vector spaces and in C_k(X)
+  authors:
+  - name: DannyExperiments
+  doi: 10.5281/zenodo.24666154
+  year: 2026
